@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreProductRequest extends FormRequest
 {
@@ -13,7 +12,7 @@ class StoreProductRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,13 +23,9 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'items' => 'required|array|min:1',
-            'items.*.product_id' => [
-                'required',
-                'distinct',
-                Rule::exists('products', 'id')->where('is_available', true)->whereNull('deleted_at'),
-            ],
-            'items.*.quantity' => 'required|integer|min:1',
+            'name' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
+            'is_available' => ['sometimes', 'boolean'],
         ];
     }
 }

@@ -2,11 +2,9 @@
 
 namespace App\Models;
 
-use Google\Rpc\Context\AttributeContext\Auth;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
@@ -14,7 +12,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'phone', 'password', 'fcm_token'])]
 #[Hidden(['password'])]
-class customers extends Authenticatable implements OAuthenticatable
+class Customer extends Authenticatable implements OAuthenticatable
 {
     use HasApiTokens,HasRoles,Notifiable;
 
@@ -27,7 +25,7 @@ class customers extends Authenticatable implements OAuthenticatable
 
     public function orders()
     {
-        return $this->hasMany(orders::class);
+        return $this->hasMany(Order::class, 'customer_id');
     }
 
     public function routeNotificationForFcm($notification)

@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\admins;
-use App\Models\customers;
+use App\Models\Admin;
+use App\Models\Customer;
 use App\Models\User;
 
 return [
@@ -48,6 +48,10 @@ return [
             'driver' => 'session',
             'provider' => 'admin',
         ],
+        'admin-api' => [
+            'driver' => 'passport',
+            'provider' => 'admin',
+        ],
         'customer' => [
             'driver' => 'passport',
             'provider' => 'customer',
@@ -79,14 +83,13 @@ return [
 
         'admin' => [
             'driver' => 'eloquent',
-            'model' => admins::class,
+            'model' => Admin::class,
         ],
 
         'customer' => [
             'driver' => 'eloquent',
-            'model' => customers::class,
+            'model' => Customer::class,
         ],
-
 
         // 'users' => [
         //     'driver' => 'database',

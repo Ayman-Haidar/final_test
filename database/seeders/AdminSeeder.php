@@ -2,8 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\admins;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Admin;
 use Illuminate\Database\Seeder;
 
 class AdminSeeder extends Seeder
@@ -13,10 +12,9 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        admins::create([
+        Admin::firstOrCreate(['email' => 'admin@example.com'], [
             'name' => 'Admin',
-            'email' => 'admin@example.com',
-            'password' => bcrypt('password')
+            'password' => bcrypt('password'),
         ])->assignRole('admin');
     }
 }

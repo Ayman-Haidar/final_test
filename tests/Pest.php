@@ -1,5 +1,11 @@
 <?php
 
+use App\Enums\OrderStatus;
+use App\Models\Admin;
+use App\Models\Customer;
+use App\Models\Order;
+use App\Models\Product;
+use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -44,7 +50,38 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function createCustomer(array $attributes = []): Customer
 {
-    // ..
+    test()->seed(RolePermissionSeeder::class);
+
+    return Customer::create($attributes + [
+        'name' => 'Test Customer',
+        'email' => 'customer@example.com',
+        'phone' => '5551234567',
+        'password' => 'password',
+    ])->assignRole('customer');
+}
+
+function createAdmin(): Admin
+{
+    test()->seed(RolePermissionSeeder::class);
+
+    return Admin::create([
+        'name' => 'Test Admin',
+        'email' => 'admin@example.com',
+        'password' => 'password',
+    ])->assignRole('admin');
+}
+
+function createProduct(array $attributes = []): Product
+{
+    return Product::create($attributes + ['name' => 'Test Product', 'price' => 12.50, 'is_available' => true]);
+}
+
+function createOrderFor(Customer $customer, Product $product, OrderStatus $status = OrderStatus::Pending): Order
+{
+    $order = $customer->orders()->create(['status' => $status, 'total' => 12.50]);
+    $order->items()->create(['product_id' => $product->id, 'quantity' => 1, 'unit_price' => 12.50]);
+
+    return $order;
 }

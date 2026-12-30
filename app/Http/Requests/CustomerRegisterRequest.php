@@ -12,7 +12,7 @@ class CustomerRegisterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -29,6 +29,6 @@ class CustomerRegisterRequest extends FormRequest
             'password' => 'required|string|min:8|confirmed',
             'fcm_token' => 'nullable|string|max:255',
         ];
-        
+
     }
 }

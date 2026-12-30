@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable(['name', 'price', 'is_available'])]
-class products extends Model
+class Product extends Model
 {
     use SoftDeletes;
 

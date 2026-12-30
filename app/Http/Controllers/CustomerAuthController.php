@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CustomerLoginRequest;
 use App\Http\Requests\CustomerRegisterRequest;
 use App\Services\CustomerAuthService;
-use Illuminate\Http\Request;
 
 class CustomerAuthController extends Controller
 {

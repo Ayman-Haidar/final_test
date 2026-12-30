@@ -2,30 +2,47 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\IndexProductRequest;
-use App\Http\Requests\StoreProductRequest;
-use App\Models\products;
-use App\Services\ProductService;
+use App\Http\Requests\StoreOrderRequest;
+use App\Models\Customer;
+use App\Models\Order;
+use App\Services\OrderService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
-        public function __construct(private ProductService $service) {}
+    public function __construct(private OrderService $service) {}
 
-        public function index(IndexProductRequest $request)
-        {
-            return response()->json($this->service->list($request->validated()));
-        }
+    public function index(Request $request): JsonResponse
+    {
+        $customer = $request->user('customer');
+        abort_unless($customer instanceof Customer, 401);
 
-        public function store(StoreProductRequest $request)
-        {
-            return response()->json($this->service->create($request->validated()), 201);
-        }
+        return response()->json($this->service->listForCustomer($customer));
+    }
 
-        public function destroy(products $product)
-        {
-            $this->service->delete($product);
+    public function show(Request $request, Order $order): JsonResponse
+    {
+        $customer = $request->user('customer');
+        abort_unless($customer instanceof Customer, 401);
+        abort_unless($order->customer_id === $customer->id, 404);
 
-            return response()->json(['message' => 'Product deleted']);
-        }
+        return response()->json($order->load('items.product'));
+    }
+
+    public function store(StoreOrderRequest $request): JsonResponse
+    {
+        $customer = $request->user('customer');
+        abort_unless($customer instanceof Customer, 401);
+
+        return response()->json($this->service->create($customer, $request->validated()), 201);
+    }
+
+    public function cancel(Request $request, Order $order): JsonResponse
+    {
+        $customer = $request->user('customer');
+        abort_unless($customer instanceof Customer, 401);
+
+        return response()->json($this->service->cancel($customer, $order));
+    }
 }

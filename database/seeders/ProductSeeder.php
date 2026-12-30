@@ -2,8 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\products;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Product;
 use Illuminate\Database\Seeder;
 
 class ProductSeeder extends Seeder
@@ -13,9 +12,8 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (['laptop'=> 900, 'phone'=> 500, 'tablet'=> 300, 'monitor'=> 200 ,'mouse'=> 20 , 'keyboard'=> 50] as $name => $price) {
-            products::create([
-                'name' => $name,
+        foreach (['laptop' => 900, 'phone' => 500, 'tablet' => 300, 'monitor' => 200, 'mouse' => 20, 'keyboard' => 50] as $name => $price) {
+            Product::firstOrCreate(['name' => $name], [
                 'price' => $price,
             ]);
         }

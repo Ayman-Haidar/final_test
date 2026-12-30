@@ -19,7 +19,7 @@ class RolePermissionSeeder extends Seeder
         ];
 
         foreach ($permissions as $guard => $names) {
-            $role = Role::firstOrCreate(['name' => 'admins', 'guard_name' => 'admin']);
+            $role = Role::firstOrCreate(['name' => $guard, 'guard_name' => $guard]);
 
             foreach ($names as $name) {
                 $permission = Permission::firstOrCreate(['name' => $name, 'guard_name' => $guard]);
